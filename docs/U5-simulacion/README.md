@@ -40,7 +40,8 @@ Al abrir la página se piden a la aplicación los datos del local:
 | Demanda de cada servicio | Atenciones en silla de los últimos 90 días agrupadas por servicio |
 | Ritmo de llegadas del escenario "Según historial" | 11 horas de atención divididas entre el promedio de atenciones por día |
 
-Los escenarios de demanda baja, normal y hora punta siguen disponibles para comparar. Las llegadas son
+Los escenarios de demanda baja, normal y hora punta siguen disponibles para comparar. Con el selector
+de puestos se puede probar qué pasaría con un barbero más o uno menos de los que hay hoy. Las llegadas son
 aleatorias alrededor del ritmo elegido, cada cliente pide un servicio según su peso y pasa al primer
 puesto libre. Se muestran clientes atendidos, en espera, espera promedio y ocupación, y al final un resumen.
 
@@ -58,8 +59,8 @@ ocupadas sin registro en caja, duración promedio por servicio y ocupación prom
 
 1. `docker compose --profile iot up -d --build` con `DEMO_DATA=true` en `.env`.
 2. Entrar como administrador o secretario y abrir http://localhost:8080/simulacion.
-3. Escenario "Según historial del local", Iniciar, y subir la velocidad.
-4. Cambiar a "Hora punta" para ver crecer la cola.
+3. Escenario "Hora punta", duración 4 horas, Iniciar y subir la velocidad: con 4 barberos la cola crece.
+4. Reiniciar con 5 puestos para ver cuánto baja la espera con un barbero más.
 5. Pasar a "En vivo IoT" con el simulador de sensores corriendo para ver las sillas del monitoreo.
 
 La versión sin servidor se abre con doble clic en `simulacion3d/INICIAR.bat` (necesita Python) y usa
