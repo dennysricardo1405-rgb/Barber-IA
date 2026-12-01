@@ -57,6 +57,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/iot/**").permitAll()
                         .requestMatchers("/monitoreo", "/monitoreo/**").hasAnyRole("ADMINISTRADOR", "SECRETARIO")
 
+                        // U5: simulador 3D de atención (interno)
+                        .requestMatchers("/simulacion", "/simulacion/**").hasAnyRole("ADMINISTRADOR", "SECRETARIO")
+
                         // U4: el agente de n8n se valida con su clave en BotApiController
                         .requestMatchers("/api/bot/**").permitAll()
 
