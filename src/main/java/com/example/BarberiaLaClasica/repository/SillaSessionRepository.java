@@ -1,5 +1,7 @@
 package com.example.BarberiaLaClasica.repository;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -24,4 +26,11 @@ public interface SillaSessionRepository extends JpaRepository<SillaSession, Long
     @Modifying
     @Query("UPDATE SillaSession s SET s.cliente.id = :clienteId WHERE s.id = :sessionId")
     void actualizarCliente(@Param("sessionId") Long sessionId, @Param("clienteId") Long clienteId);
+
+    // U5: atenciones reales en silla para alimentar el simulador 3D
+    @Query("SELECT s.servicio.id, COUNT(s) FROM SillaSession s WHERE s.inicio >= :desde GROUP BY s.servicio.id")
+    List<Object[]> contarPorServicioDesde(@Param("desde") LocalDateTime desde);
+
+    @Query("SELECT s.inicio FROM SillaSession s WHERE s.inicio >= :desde")
+    List<LocalDateTime> iniciosDesde(@Param("desde") LocalDateTime desde);
 }

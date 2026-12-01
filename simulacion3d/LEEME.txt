@@ -1,0 +1,26 @@
+SIMULADOR 3D DE ATENCION - BARBERIA LA CLASICA
+
+COMO INICIAR
+1. Haz doble clic en INICIAR.bat.
+2. Se abrira el navegador en http://localhost:8000.
+3. Deja abierta la ventana negra mientras uses la simulacion.
+4. Para cerrar, cierra esa ventana.
+
+Este prototipo no descarga librerias externas y funciona sin internet.
+
+INTERACCIONES
+- Cambia entre demanda baja, normal y hora punta.
+- Elige una duración de 1, 2 o 4 horas y ajusta la velocidad del reloj.
+- Inicia, pausa, continua o reinicia.
+- Arrastra horizontalmente para girar alrededor del local y verticalmente para cambiar el angulo.
+- Usa la rueda del mouse para acercarte o alejarte.
+- Selecciona una silla para ver su estado.
+- Observa a los clientes llegar a la fila, la ocupacion de los cinco puestos y los indicadores.
+
+DATOS DE PRUEBA
+Los tiempos no son mediciones del negocio: corte clasico 30 min, degradado 40 min,
+arreglo de barba 25 min, corte y barba 55 min. Sustituyan estos valores por
+observaciones reales si las consiguen.
+
+TECNOLOGIA
+HTML, CSS y JavaScript. La escena usa una proyeccion isometrica con objetos geometricos 3D, sombreado y controles de giro y zoom, renderizada localmente en Canvas 2D. No usa librerias externas.
